@@ -1,0 +1,29 @@
+services:
+  - type: web
+    name: nanobanano-bot
+    runtime: docker
+    plan: free
+    autoDeploy: true
+    envVars:
+      - key: BOT_TOKEN
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: ADMIN_ID
+        sync: false
+      - key: DATABASE_URL
+        value: sqlite+aiosqlite:///var/data/nanobanano.db
+      - key: WEBAPP_HOST
+        value: 0.0.0.0
+      - key: WEBAPP_PORT
+        value: "8080"
+      - key: FREE_DAILY_LIMIT
+        value: "3"
+      - key: WEBAPP_URL
+        sync: false
+      - key: GENERATED_DIR
+        value: /var/data/generated
+    disk:
+      name: nanobanano-data
+      mountPath: /var/data
+      sizeGB: 1

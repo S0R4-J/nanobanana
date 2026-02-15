@@ -1,0 +1,12 @@
+.env
+venv/
+__pycache__/
+*.pyc
+*.pyo
+*.db
+generated/
+.DS_Store
+firebase-debug.log
+data/
+vpn/
+.claude/

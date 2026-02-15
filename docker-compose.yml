@@ -1,0 +1,13 @@
+version: "3.8"
+
+services:
+  bot:
+    build: .
+    restart: unless-stopped
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./data/nanobanano.db:/app/nanobanano.db
+      - ./data/generated:/app/generated
+    env_file:
+      - .env
